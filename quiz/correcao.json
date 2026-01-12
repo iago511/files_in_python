@@ -1,0 +1,67 @@
+{
+    "total": 6,
+    "passed": 6,
+    "pass_rate": 1.0,
+    "details": [
+        {
+            "description": "Valida a extraÃ§Ã£o correta do tipo de evento e ID de entidade, e a contagem de mÃºltiplas ocorrÃªncias para um filtro especÃ­fico.",
+            "passed": true,
+            "output": {
+                "user_123": 2
+            },
+            "expected": {
+                "user_123": 2
+            },
+            "time_ms": 0.03
+        },
+        {
+            "description": "Verifica a contagem correta para um Ãºnico evento que corresponde ao filtro.",
+            "passed": true,
+            "output": {
+                "admin_001": 1
+            },
+            "expected": {
+                "admin_001": 1
+            },
+            "time_ms": 0.0
+        },
+        {
+            "description": "Garante que um dicionÃ¡rio vazio seja retornado quando nÃ£o hÃ¡ eventos que correspondam ao tipo de filtro.",
+            "passed": true,
+            "output": {},
+            "expected": {},
+            "time_ms": 0.0
+        },
+        {
+            "description": "Testa o comportamento da funÃ§Ã£o com uma lista de logs vazia.",
+            "passed": true,
+            "output": {},
+            "expected": {},
+            "time_ms": 0.0
+        },
+        {
+            "description": "Verifica a contagem correta para mÃºltiplos IDs de entidade dentro do mesmo tipo de evento filtrado.",
+            "passed": true,
+            "output": {
+                "user_001": 2,
+                "user_002": 1
+            },
+            "expected": {
+                "user_001": 2,
+                "user_002": 1
+            },
+            "time_ms": 0.01
+        },
+        {
+            "description": "Assegura que a contagem seja correta mesmo com diferenÃ§as nos campos irrelevantes (timestamp, message).",
+            "passed": true,
+            "output": {
+                "system_core": 3
+            },
+            "expected": {
+                "system_core": 3
+            },
+            "time_ms": 0.01
+        }
+    ]
+}

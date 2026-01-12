@@ -1,0 +1,13 @@
+{
+  "submission_id": "sub_92831",
+  "user_id": "u_39481",
+  "challenge_id": "ch_1042",
+
+  "language": "python",
+
+  "entry_function": "processar_logs_eventos",
+
+  "code": "def processar_logs_eventos(logs, tipo_filtro):\n    resultado = {}\n    for log in logs:\n        partes = log.split(' - ')\n        tipo, resto = partes[1].split(': ')\n        entidade = resto.split(' ')[0]\n        if tipo == tipo_filtro:\n            resultado[entidade] = resultado.get(entidade, 0) + 1\n    return resultado",
+
+  "submitted_at": "2026-01-09T14:32:00Z"
+}

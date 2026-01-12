@@ -1,0 +1,119 @@
+{
+  "challenge": {
+    "title": "Processamento de Registros de Eventos Simples",
+    "description": "Você está desenvolvendo uma ferramenta para analisar logs de um sistema. Cada registro de log é uma string que segue um formato específico. Sua tarefa é extrair informações cruciais e agregá-las.\n\nImplemente uma função que recebe uma lista de strings, onde cada string é um registro de evento, e uma string representando um tipo de evento de interesse (filtro). A função deve retornar um dicionário que mapeia o 'ID de Entidade' para a contagem de ocorrências desse ID, exclusivamente para os eventos que correspondem ao tipo de filtro fornecido.",
+    "function_signature": "def processar_logs_eventos(logs: list[str], tipo_filtro: str) -> dict[str, int]:",
+    "constraints": [
+      "Cada string na lista `logs` seguirá o formato exato: `[timestamp] - [EVENT_TYPE]: [ENTITY_ID] - [MESSAGE]`.",
+      "O `timestamp` pode ser ignorado para os propósitos deste desafio.",
+      "O `EVENT_TYPE` e o `ENTITY_ID` são strings que não contêm os caracteres `-` ou `:` que separam os campos no formato, simplificando a análise.",
+      "A função deve ser case-sensitive para o `tipo_filtro` e para o `EVENT_TYPE` extraído dos logs.",
+      "Se nenhum evento corresponder ao `tipo_filtro`, a função deve retornar um dicionário vazio.",
+      "Não é permitido o uso de bibliotecas externas não padrão (e.g., `re`, `pandas`). Apenas funcionalidades padrão da linguagem para manipulação de strings e estruturas de dados."
+    ],
+    "example": {
+      "input": {
+        "logs": [
+          "2023-10-26 10:00:00 - LOGIN_SUCCESS: user_123 - User logged in",
+          "2023-10-26 10:01:05 - PAYMENT_FAILED: order_abc - Payment gateway error",
+          "2023-10-26 10:02:10 - LOGIN_FAILED: user_456 - Invalid credentials",
+          "2023-10-26 10:03:15 - LOGIN_SUCCESS: user_123 - User re-authenticated",
+          "2023-10-26 10:04:20 - PAYMENT_SUCCESS: order_def - Order processed"
+        ],
+        "tipo_filtro": "LOGIN_SUCCESS"
+      },
+      "output": {
+        "user_123": 2
+      }
+    }
+  },
+  "tests": [
+    {
+      "description": "Valida a extração correta do tipo de evento e ID de entidade, e a contagem de múltiplas ocorrências para um filtro específico.",
+      "input": {
+        "logs": [
+          "2023-10-26 10:00:00 - LOGIN_SUCCESS: user_123 - User logged in",
+          "2023-10-26 10:01:05 - PAYMENT_FAILED: order_abc - Payment gateway error",
+          "2023-10-26 10:02:10 - LOGIN_FAILED: user_456 - Invalid credentials",
+          "2023-10-26 10:03:15 - LOGIN_SUCCESS: user_123 - User re-authenticated",
+          "2023-10-26 10:04:20 - PAYMENT_SUCCESS: order_def - Order processed"
+        ],
+        "tipo_filtro": "LOGIN_SUCCESS"
+      },
+      "expected_output": {
+        "user_123": 2
+      }
+    },
+    {
+      "description": "Verifica a contagem correta para um único evento que corresponde ao filtro.",
+      "input": {
+        "logs": [
+          "2023-10-26 11:00:00 - USER_CREATED: admin_001 - New user added"
+        ],
+        "tipo_filtro": "USER_CREATED"
+      },
+      "expected_output": {
+        "admin_001": 1
+      }
+    },
+    {
+      "description": "Garante que um dicionário vazio seja retornado quando não há eventos que correspondam ao tipo de filtro.",
+      "input": {
+        "logs": [
+          "2023-10-26 10:00:00 - LOGIN_SUCCESS: user_123 - User logged in",
+          "2023-10-26 10:01:05 - PAYMENT_FAILED: order_abc - Payment gateway error"
+        ],
+        "tipo_filtro": "APP_CRASH"
+      },
+      "expected_output": {}
+    },
+    {
+      "description": "Testa o comportamento da função com uma lista de logs vazia.",
+      "input": {
+        "logs": [],
+        "tipo_filtro": "ANY_EVENT"
+      },
+      "expected_output": {}
+    },
+    {
+      "description": "Verifica a contagem correta para múltiplos IDs de entidade dentro do mesmo tipo de evento filtrado.",
+      "input": {
+        "logs": [
+          "2023-10-26 12:00:00 - FILE_ACCESS: user_001 - Read report.pdf",
+          "2023-10-26 12:01:00 - FILE_ACCESS: user_002 - Write document.docx",
+          "2023-10-26 12:02:00 - FILE_ACCESS: user_001 - Download image.png",
+          "2023-10-26 12:03:00 - DATA_UPLOAD: system_003 - Uploaded new data"
+        ],
+        "tipo_filtro": "FILE_ACCESS"
+      },
+      "expected_output": {
+        "user_001": 2,
+        "user_002": 1
+      }
+    },
+    {
+      "description": "Assegura que a contagem seja correta mesmo com diferenças nos campos irrelevantes (timestamp, message).",
+      "input": {
+        "logs": [
+          "2023-10-26 13:00:00 - DATA_UPDATE: system_core - Value A changed",
+          "2023-10-26 13:01:00 - DATA_UPDATE: system_core - Value B updated",
+          "2023-10-26 13:02:00 - DATA_UPDATE: system_core - Value C added"
+        ],
+        "tipo_filtro": "DATA_UPDATE"
+      },
+      "expected_output": {
+        "system_core": 3
+      }
+    }
+  ],
+  "evaluation_criteria": {
+    "functional_correctness": "A função deve retornar o dicionário de contagens de IDs de entidade exatamente como esperado para todos os casos de teste, filtrando corretamente pelo tipo de evento e ignorando os campos irrelevantes do log.",
+    "code_quality": "O código deve ser claro, bem organizado e fácil de entender. Deve utilizar nomes de variáveis significativos, seguir convenções de estilo da linguagem (e.g., PEP 8 para Python) e ter uma lógica para extrair os dados do log que seja eficiente e legível.",
+    "complexity_expectation": "A solução deve utilizar estruturas de dados e algoritmos básicos, como iteração sobre listas, manipulação de strings (e.g., `split`, `find`, `index`) e operações de dicionário para contagem. Não é esperada otimização de performance complexa ou o uso de estruturas de dados avançadas. A complexidade temporal esperada é O(N*L), onde N é o número de logs e L é o comprimento médio de um log, devido à manipulação de strings."
+  },
+  "scoring": {
+    "max_points": 100,
+    "functional_weight": 70,
+    "quality_weight": 30
+  }
+}

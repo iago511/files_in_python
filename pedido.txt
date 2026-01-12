@@ -1,0 +1,15 @@
+A gente está precisando de alguém para ajudar no desenvolvimento de um sistema web que já existe.
+
+O projeto é para dar manutenção, corrigir alguns bugs e implementar novas funcionalidades aos poucos. Hoje o sistema é usado internamente pela empresa.
+
+A ideia é contratar alguém com experiência intermediária ou mais, que consiga trabalhar com autonomia.
+
+O trabalho pode ser remoto, não tem problema.
+
+O sistema usa principalmente React no frontend e Node.js no backend, com banco de dados PostgreSQL.
+
+Ainda estamos definindo valores, mas seria algo mensal, inicialmente por alguns meses.
+
+Não é algo extremamente urgente, mas gostaríamos de começar em breve.
+
+A empresa atua no ramo de logística e tecnologia.
